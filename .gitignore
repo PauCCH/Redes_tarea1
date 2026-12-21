@@ -1,0 +1,26 @@
+# Dependencias de Helm descargadas con "helm dependency update".
+# Se vuelven a descargar a partir de Chart.yaml / Chart.lock, así que no se versionan.
+**/charts/*.tgz
+
+# Archivos comprimidos de la entrega (se generan aparte, no van dentro del repo).
+*.tar.gz
+*.zip
+
+# Python: archivos compilados que se generan si se ejecuta el API localmente.
+__pycache__/
+*.pyc
+
+# Binario compilado de la aplicación en C si se compila fuera de Docker.
+T1/docker/c-app/app/app
+T1/docker/c-app/app/app.exe
+
+# Archivos de entorno o secretos (nunca subir contraseñas ni tokens).
+.env
+*.env
+
+# Archivos del sistema operativo y del editor.
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,17 @@
+# Normaliza los finales de línea en el repositorio.
+# Los archivos de texto se guardan con LF (formato Unix) porque se usan
+# dentro de contenedores Linux (Dockerfile, app.c, YAML de Kubernetes y Helm).
+* text=auto eol=lf
+
+# Los scripts de PowerShell se ejecutan en Windows: se mantienen con CRLF.
+*.ps1 text eol=crlf
+
+# Archivos binarios: git no debe modificarlos.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.pdf  binary
+*.tgz  binary
+*.gz   binary
+*.zip  binary
