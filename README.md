@@ -40,3 +40,16 @@ Debido a que el enunciado está escrito para sistemas Unix, todos los comandos d
 - telnet, curl, wget, nslookup, tracert y nmap
 - Postman
 
+## Referencias
+
+### Enunciado
+
+- El código base de las aplicaciones (`app.py`, `app.c`) y los Dockerfiles provienen del enunciado de la *Tarea Corta I* del curso Redes (IC7602).
+
+### Consultas al API (sección 5.1)
+
+- curl — manual oficial: <https://curl.se/docs/manpage.html>
+- GNU Wget — manual oficial: <https://www.gnu.org/software/wget/manual/wget.html>
+- Postman — Learning Center, sección *Sending requests*: <https://learning.postman.com>
+- Microsoft — `Invoke-WebRequest` y alias `curl`/`wget` en PowerShell: <https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/invoke-webrequest>
+
