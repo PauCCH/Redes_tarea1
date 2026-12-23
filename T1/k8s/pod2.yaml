@@ -5,7 +5,7 @@ metadata:
   namespace: ns2
 spec:
   containers:
-    - image: centos:latest
+    - image: centos:7
       name: pod
       command:
         - "tail"
