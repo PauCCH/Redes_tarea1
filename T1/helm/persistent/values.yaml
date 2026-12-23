@@ -1,0 +1,17 @@
+name: turing
+elastic:
+  enabled: true
+  version: 8.6.1
+  replicas: 1
+  name: default
+kibana:
+  enabled: true
+  version: 8.6.1
+  replicas: 1
+  name: default
+mariadb:
+  enabled: true
+rabbitmq:
+  enabled: true
+  # La guía incluye aquí "platform: linux/arm64" solo para Mac OS;
+  # se omite porque este proyecto se ejecuta en Windows (amd64).
