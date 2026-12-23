@@ -229,6 +229,32 @@ Los comandos que se ejecutan dentro de los pods siguen siendo de Linux.
 
 Las capturas de cada sección están en [`T1/docs/img`](T1/docs/img), con el número de la sección al inicio del nombre.
 
+## Conclusiones
+
+1. Una imagen de Docker incluye la aplicación y sus dependencias. Por eso el API en Python y la aplicación en C se ejecutaron sin instalar Python ni gcc en Windows.
+2. En un Dockerfile, `RUN` se ejecuta al construir la imagen y `CMD` al iniciar el contenedor. `EXPOSE` solo documenta el puerto; para publicarlo se necesita `-p`.
+3. Kubernetes trabaja con un estado deseado: al cambiar `replicas` de 3 a 10 y aplicar el archivo, creó los pods que faltaban.
+4. Un namespace organiza y separa nombres, pero por sí solo no aísla la red: un pod de `ns3` pudo acceder a un servicio de `ns1`.
+5. La IP de un pod es temporal. Un Service ofrece una dirección estable y encuentra los pods por sus etiquetas, no por su IP.
+6. El tipo de Service define desde dónde se accede: `ClusterIP` solo dentro del clúster y `NodePort` también desde fuera. `port-forward` es un túnel temporal para pruebas.
+7. El DNS interno permite usar nombres en vez de IPs: el nombre corto dentro del mismo namespace y `servicio.namespace.svc.cluster.local` desde otro.
+8. Una etiqueta de imagen puede dejar de existir. `centos:latest` provocó el error `ImagePullBackOff`, que se resolvió con `centos:7`.
+9. Helm evita repetir archivos: `app` y `app-nereo` usan el mismo chart y solo cambian sus valores.
+10. El orden de instalación importa: Elasticsearch y Kibana dependen de los tipos de recurso y del operador que instala `bootstrap`.
+
+## Recomendaciones
+
+1. Usar versiones específicas de las imágenes en vez de `latest`, para que el resultado no cambie con el tiempo.
+2. Ante un pod que no inicia, revisar primero la sección `Events` de `kubectl describe pod` y después `kubectl logs`.
+3. Validar los archivos antes de aplicarlos, con `kubectl apply --dry-run=server`, `helm lint` y `helm template`.
+4. Cuidar la indentación de los YAML: un nivel incorrecto cambia el significado del archivo, como ocurrió en `deployment.yaml`.
+5. Conectarse a las aplicaciones por el nombre del Service y no por la IP de un pod.
+6. Usar `ClusterIP` para los servicios internos y exponer con `NodePort` solo lo que se necesite desde fuera.
+7. Asignar suficiente memoria a Docker antes de instalar Elasticsearch, que reserva 2 GB.
+8. Usar `helm upgrade --install` en los scripts, para poder ejecutarlos varias veces sin que fallen.
+9. Esperar a que cada componente esté listo antes de instalar el siguiente, con `kubectl rollout status` o `kubectl wait`.
+10. No guardar contraseñas en el repositorio; obtenerlas del Secret de Kubernetes cuando se necesiten.
+
 ## Referencias
 
 ### Enunciado
@@ -237,7 +263,7 @@ Las capturas de cada sección están en [`T1/docs/img`](T1/docs/img), con el nú
 
 ### Uso de inteligencia artificial
 
-- Los scripts de `T1/scripts` y diagramas se elaboraron con apoyo de Claude Code.
+- Los scripts de `T1/scripts`, los diagramas y el borrador de las conclusiones y recomendaciones se elaboraron con apoyo de Claude Code.
 
 ### Consultas al API (sección 5.1)
 
